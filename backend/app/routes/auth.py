@@ -55,9 +55,12 @@ def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depend
 def get_me(current_user: User = Depends(get_current_user)):
     return {"id": current_user.id, "email": current_user.email, "full_name": current_user.full_name, "is_admin": current_user.is_admin}
 
+from app.config import BACKEND_URL  # Make sure this import is at the top
+
 @router.get("/google")
 async def login_google(request: Request):
-    redirect_uri = request.url_for('auth_google_callback')
+    # Force the explicit HTTPS URL from your environment variable
+    redirect_uri = f"{BACKEND_URL}/auth/google/callback"
     return await oauth.google.authorize_redirect(request, redirect_uri)
 
 @router.get("/google/callback")

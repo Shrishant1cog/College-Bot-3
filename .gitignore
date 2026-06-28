@@ -1,0 +1,8 @@
+# Create .gitignore first
+echo ".env
+storage.db
+storage/
+__pycache__/
+*.pyc
+.venv/
+" > .gitignore
